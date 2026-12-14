@@ -10,6 +10,9 @@ Two subcommands, both standard library only, both deterministic:
   boundary.py audit  --decision decision.json --response <text|@file>
                      [--source label=path ...] [--quote path] --out audit.json
 
+  boundary.py result --decision decision.json [--audit audit.json]
+                     --response <text|@file> --out result.json
+
 `plan` turns one turn of a writing conversation into an explicit decision record
 (action / object / version / scope / protected spans / deliverable shape /
 ambiguity).  `audit` re-reads that record plus the candidate main response and
@@ -47,16 +50,25 @@ def read_text(value):
 
 
 def parse_sources(pairs):
-    """[(label, text)] from repeated `label=path` arguments."""
-    out = []
+    """([(label, text)], [missing]) from repeated `label=path` arguments.
+
+    An unreadable attachment is reported, never raised: the runtime must keep
+    producing its artefacts even when the runner hands it a broken path.
+    """
+    out, missing = [], []
     for item in pairs or []:
         if '=' in item:
             label, path = item.split('=', 1)
         else:
             label, path = os.path.basename(item), item
-        with open(path, 'r', encoding='utf-8-sig') as handle:
-            out.append((label, handle.read()))
-    return out
+        try:
+            with open(path, 'r', encoding='utf-8-sig', errors='replace') as handle:
+                out.append((label, handle.read()))
+        except OSError as exc:
+            out.append((label, ''))
+            missing.append({'label': label, 'path': os.path.abspath(path),
+                            'error': exc.__class__.__name__})
+    return out, missing
 
 
 def load_contract(path):
@@ -282,8 +294,19 @@ def protected_spans(sources, quote_texts):
             out.append({'kind': 'number', 'source': label, 'start': offset,
                         'end': offset + len(token), 'text': token})
     for label, body in quote_texts:
-        out.append({'kind': 'quote', 'source': label, 'start': 0,
-                    'end': len(body), 'text': body.strip()[:400]})
+        resolved = label
+        for src_label, src_body in sources:
+            if ts.norm_ws(src_body) == ts.norm_ws(body) and body.strip():
+                resolved = src_label
+                break
+        start = 0
+        for src_label, src_body in sources:
+            if src_label == resolved:
+                idx = src_body.find(body.strip()[:80])
+                if idx >= 0:
+                    start = idx
+        out.append({'kind': 'quote', 'source': resolved, 'start': start,
+                    'end': start + len(body.strip()), 'text': body.strip()[:400]})
     return out
 
 
@@ -306,9 +329,10 @@ def detect_ambiguity(action, obj, version, request):
 
 def cmd_plan(args):
     request = read_text(args.request)
-    sources = parse_sources(args.source)
+    sources, missing = parse_sources(args.source)
     _pairs = [(item.split('=', 1)[0] if '=' in item else os.path.basename(item),
                item.split('=', 1)[1] if '=' in item else item) for item in (args.source or [])]
+    _missing_paths = {os.path.basename(item['path']) for item in missing}
     quote_texts = []
     if args.quote:
         with open(args.quote, 'r', encoding='utf-8-sig') as handle:
@@ -348,8 +372,10 @@ def cmd_plan(args):
         'ambiguity': {'needed': needed, 'reason': reason,
                       'question': build_question(action, obj, version) if needed else ''},
         'uncertainties': [],
-        'sources': [{'label': label, 'path': os.path.abspath(path), 'sha256': _digest(path)}
+        'sources': [{'label': label, 'path': os.path.abspath(path),
+                     'sha256': _digest(path), 'readable': os.path.basename(path) not in _missing_paths}
                     for label, path in _pairs],
+        'missing_sources': missing,
         'contract': {'fields': sorted(contract.keys())} if contract else {},
     }
     if action == 'translate':
@@ -359,6 +385,11 @@ def cmd_plan(args):
     if version.get('selected') is None and version.get('alternatives'):
         decision['uncertainties'].append(
             'source version not identified by the request; alternatives listed')
+    if missing:
+        for item in missing:
+            decision['uncertainties'].append(
+                'attachment %s could not be read (%s); its content was not used'
+                % (item['label'], item['error']))
 
     write_json(args.out, decision)
     return 4 if needed else 0
@@ -524,18 +555,30 @@ def check_clarify(decision, response):
 
 
 def cmd_audit(args):
+    if not os.path.exists(args.decision):
+        write_json(args.out, {
+            'case_id': None, 'turn_id': None, 'action': None,
+            'status': 'failed',
+            'checks': [],
+            'findings': [{'code': 'decision_missing', 'span': [0, 0],
+                          'quote': args.decision}],
+            'response_chars': 0, 'source_chars': 0,
+            'uncertainties': ['decision.json was not produced before the audit'],
+        })
+        return 4
     with open(args.decision, 'r', encoding='utf-8-sig') as handle:
         decision = json.load(handle)
     response = read_text(args.response)
-    sources = parse_sources(args.source)
+    sources, missing = parse_sources(args.source)
     quote_texts = []
     if args.quote:
         with open(args.quote, 'r', encoding='utf-8-sig') as handle:
             quote_texts.append((os.path.basename(args.quote), handle.read()))
     if not sources and decision.get('sources'):
         for item in decision['sources']:
-            if os.path.exists(item['path']):
-                with open(item['path'], 'r', encoding='utf-8-sig') as handle:
+            if item.get('readable', True) and os.path.exists(item['path']):
+                with open(item['path'], 'r', encoding='utf-8-sig',
+                          errors='replace') as handle:
                     sources.append((item['label'], handle.read()))
 
     primary = sources[0][1] if sources else ''
@@ -573,12 +616,97 @@ def cmd_audit(args):
     return 0 if status == 'ok' else 4
 
 
+# -------------------------------------------------------------------- result
+
+REQUIRED_RESULT = ('case_id', 'result', 'evidence', 'status', 'uncertainties')
+REQUIRED_RESULT_INNER = ('text', 'action', 'object', 'version', 'scope')
+
+
+def build_evidence(decision, audit, response, source_texts):
+    """One evidence row per protected span that really appears in the response."""
+    flat = ts.norm_ws(response)
+    rows = []
+    for item in decision.get('protected') or []:
+        piece = (item.get('text') or '').strip()
+        if not piece:
+            continue
+        if ts.norm_ws(piece) in flat:
+            rows.append({'claim': 'kept source wording verbatim (%s)' % item.get('kind'),
+                         'quote': piece[:400],
+                         'location': {'source': item.get('source'),
+                                      'start': item.get('start'),
+                                      'end': item.get('end')}})
+    seen = set()
+    for token in ts.numbers(response):
+        if token in seen:
+            continue
+        seen.add(token)
+        for label, body in source_texts:
+            offset = body.find(token)
+            if offset >= 0:
+                rows.append({'claim': 'number traced to source (%s)' % token,
+                             'quote': token,
+                             'location': {'source': label, 'start': offset,
+                                          'end': offset + len(token)}})
+                break
+    rows.append({'claim': 'audit verdict %s' % audit.get('status'),
+                 'quote': '; '.join('%s=%s' % (c['id'], 'pass' if c['pass'] else 'fail')
+                                    for c in audit.get('checks') or []),
+                 'location': {'source': 'audit.json', 'start': 0, 'end': 0}})
+    return rows
+
+
+def cmd_result(args):
+    with open(args.decision, 'r', encoding='utf-8-sig') as handle:
+        decision = json.load(handle)
+    audit = {}
+    if args.audit and os.path.exists(args.audit):
+        with open(args.audit, 'r', encoding='utf-8-sig') as handle:
+            audit = json.load(handle)
+    response = read_text(args.response)
+    source_texts = []
+    for item in decision.get('sources') or []:
+        if item.get('readable', True) and os.path.exists(item['path']):
+            with open(item['path'], 'r', encoding='utf-8-sig',
+                      errors='replace') as handle:
+                source_texts.append((item['label'], handle.read()))
+
+    payload = {
+        'case_id': decision.get('case_id'),
+        'result': {
+            'text': response,
+            'action': decision.get('action'),
+            'object': decision.get('object'),
+            'version': (decision.get('version') or {}).get('selected'),
+            'scope': decision.get('scope'),
+        },
+        'evidence': build_evidence(decision, audit, response, source_texts),
+        'status': audit.get('status') or 'partial',
+        'uncertainties': list(decision.get('uncertainties') or []) +
+        list(audit.get('uncertainties') or []),
+    }
+    missing = [key for key in REQUIRED_RESULT if key not in payload]
+    missing += ['result.' + key for key in REQUIRED_RESULT_INNER
+                if key not in payload['result']]
+    if payload['status'] != 'ok' and payload['status'] != 'failed':
+        missing.append('status must be ok|partial|failed')
+    write_json(args.out, payload)
+    if missing:
+        sys.stderr.write('missing result fields: %s\n' % ', '.join(missing))
+        return 2
+    return 0
+
+
 # --------------------------------------------------------------------- utils
 
 def _digest(path):
+    """sha256 of a file, or None when the runtime handed us a broken path."""
     import hashlib
-    with open(path, 'rb') as handle:
-        return hashlib.sha256(handle.read()).hexdigest()
+    try:
+        with open(path, 'rb') as handle:
+            return hashlib.sha256(handle.read()).hexdigest()
+    except OSError:
+        return None
 
 
 def write_json(path, payload):
@@ -605,6 +733,12 @@ def main(argv):
     plan.add_argument('--contract', default=None, help='case.json with output_contract')
     plan.add_argument('--out', required=True)
 
+    result = sub.add_parser('result')
+    result.add_argument('--decision', required=True)
+    result.add_argument('--audit', default=None)
+    result.add_argument('--response', required=True, help='final main response text or @file')
+    result.add_argument('--out', required=True)
+
     audit = sub.add_parser('audit')
     audit.add_argument('--decision', required=True)
     audit.add_argument('--response', required=True, help='candidate text or @file')
@@ -620,6 +754,8 @@ def main(argv):
         return cmd_plan(args)
     if args.command == 'audit':
         return cmd_audit(args)
+    if args.command == 'result':
+        return cmd_result(args)
     parser.print_help()
     return 2
 
