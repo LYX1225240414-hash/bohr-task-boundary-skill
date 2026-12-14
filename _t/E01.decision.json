@@ -1,0 +1,90 @@
+{
+  "action": "judge",
+  "action_basis": "judge hint outranks editing verbs",
+  "action_evidence": [
+    {
+      "offset": 42,
+      "span": "不要改",
+      "trigger": "不要改"
+    }
+  ],
+  "ambiguity": {
+    "needed": false,
+    "question": "",
+    "reason": ""
+  },
+  "case_id": "E01",
+  "contract": {},
+  "deliverable": {
+    "kind": "verdict",
+    "max_paragraphs": 1
+  },
+  "object": "quote",
+  "object_basis": "request points at the quoted comment",
+  "protected": [
+    {
+      "end": 62,
+      "kind": "negation",
+      "source": "draft",
+      "start": 20,
+      "text": "我们在 300 K 下重复测量三次，未观察到明显降解，因此认为该材料在此温度下稳定。"
+    },
+    {
+      "end": 27,
+      "kind": "number",
+      "source": "draft",
+      "start": 24,
+      "text": "300"
+    },
+    {
+      "end": 37,
+      "kind": "negation",
+      "source": "coauthor-note",
+      "start": 0,
+      "text": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。"
+    },
+    {
+      "end": 14,
+      "kind": "number",
+      "source": "coauthor-note",
+      "start": 11,
+      "text": "300"
+    },
+    {
+      "end": 38,
+      "kind": "quote",
+      "source": "coauthor-note.txt",
+      "start": 0,
+      "text": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。"
+    }
+  ],
+  "request": "只改第一句：把这一句里没有依据的退让清掉，其余句子逐字保留。共同作者意见照录进答复，不要改写。",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R7",
+    "R8"
+  ],
+  "scope": {
+    "count": 1,
+    "end": 20,
+    "start": 0,
+    "text": "该提升或许可以归因于表面活性位点的增加。",
+    "unit": "first_sentence"
+  },
+  "turn_id": "T01",
+  "uncertainties": [
+    "source version not identified by the request; alternatives listed"
+  ],
+  "version": {
+    "alternatives": [
+      "draft",
+      "coauthor-note"
+    ],
+    "basis": "several attachments, none named",
+    "selected": null
+  }
+}
