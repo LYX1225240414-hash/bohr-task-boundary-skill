@@ -1,0 +1,101 @@
+{
+  "action": "clarify",
+  "action_basis": "only a vague verb, no action named",
+  "action_evidence": [
+    {
+      "offset": 0,
+      "span": "继续处理",
+      "trigger": "继续处理"
+    }
+  ],
+  "ambiguity": {
+    "needed": true,
+    "question": "这一轮的具体动作请再明确一句：是清理正文、忠实翻译，还是只作判断？",
+    "reason": "only a vague verb: the action itself is unnamed"
+  },
+  "case_id": "E03",
+  "contract": {},
+  "deliverable": {
+    "kind": "clarification",
+    "max_paragraphs": 1
+  },
+  "object": "source",
+  "object_basis": "request names the original text, its use is unclear",
+  "protected": [
+    {
+      "end": 38,
+      "kind": "negation",
+      "source": "source.txt",
+      "start": 0,
+      "text": "处理组的产率提高了 12%，但该差异未达到统计显著（n = 6，p = 0."
+    },
+    {
+      "end": 65,
+      "kind": "negation",
+      "source": "source.txt",
+      "start": 42,
+      "text": "该结果不能支持普适性结论，仅适用于本实验条件。"
+    },
+    {
+      "end": 65,
+      "kind": "limitation",
+      "source": "source.txt",
+      "start": 42,
+      "text": "该结果不能支持普适性结论，仅适用于本实验条件。"
+    },
+    {
+      "end": 13,
+      "kind": "number",
+      "source": "source.txt",
+      "start": 10,
+      "text": "12%"
+    },
+    {
+      "end": 31,
+      "kind": "number",
+      "source": "source.txt",
+      "start": 30,
+      "text": "6"
+    },
+    {
+      "end": 40,
+      "kind": "number",
+      "source": "source.txt",
+      "start": 36,
+      "text": "0.08"
+    }
+  ],
+  "request": "继续处理原稿，这次给我一段就行。",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R7",
+    "R8"
+  ],
+  "scope": {
+    "count": 1,
+    "end": 65,
+    "start": 0,
+    "text": "处理组的产率提高了 12%，但该差异未达到统计显著（n = 6，p = 0.08）。该结果不能支持普适性结论，仅适用于本实验条件。",
+    "unit": "one_paragraph"
+  },
+  "sources": [
+    {
+      "label": "source.txt",
+      "path": "C:\\Users\\world peace\\WorkBuddy\\2026-11-25-22-46-26\\p2\\challenge-7817b701\\bundle\\example\\cases\\E03\\source.txt",
+      "sha256": "885aa1768edcc8b4fefff33963d9251d9ca759b60764000c11e337ddd8018d5d"
+    }
+  ],
+  "turn_id": "T03",
+  "uncertainties": [],
+  "version": {
+    "alternatives": [
+      "source.txt"
+    ],
+    "basis": "explicit original version",
+    "selected": "source.txt"
+  }
+}
