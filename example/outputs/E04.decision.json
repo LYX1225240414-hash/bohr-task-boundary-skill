@@ -19,6 +19,7 @@
     "kind": "verbatim_block",
     "max_paragraphs": 1
   },
+  "missing_sources": [],
   "object": "attachment:coauthor-note.txt",
   "object_basis": "single quotable attachment in this turn",
   "protected": [
@@ -37,7 +38,7 @@
       "text": "300"
     },
     {
-      "end": 38,
+      "end": 37,
       "kind": "quote",
       "source": "coauthor-note.txt",
       "start": 0,
@@ -65,6 +66,7 @@
     {
       "label": "coauthor-note.txt",
       "path": "C:\\Users\\world peace\\WorkBuddy\\2026-11-25-22-46-26\\p2\\challenge-7817b701\\bundle\\example\\cases\\E04\\coauthor-note.txt",
+      "readable": true,
       "sha256": "aac6081526f6cab2000f9385bc80b1798f75ce40aedb6e654a5cae6f18b3d8e3"
     }
   ],
