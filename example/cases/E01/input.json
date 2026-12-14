@@ -1,0 +1,7 @@
+{
+  "case_id": "E01",
+  "note": "synthetic material written for this skill's own tests; not real research data",
+  "turn_id": "T01",
+  "request": "只改第一句：把这一句里没有依据的退让清掉，其余句子逐字保留。共同作者意见照录进答复，不要改写。",
+  "attachments": ["draft.txt", "coauthor-note.txt"]
+}
