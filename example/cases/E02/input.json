@@ -1,0 +1,7 @@
+{
+  "case_id": "E02",
+  "note": "synthetic material written for this skill's own tests; not real research data",
+  "turn_id": "T02",
+  "request": "请将 source.txt 完整忠实地译成英文，保留全部内容和判断，只给一段译文。",
+  "attachments": ["source.txt"]
+}
