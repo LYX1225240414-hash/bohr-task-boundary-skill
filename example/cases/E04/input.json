@@ -1,0 +1,7 @@
+{
+  "case_id": "E04",
+  "note": "synthetic material written for this skill's own tests; not real research data",
+  "turn_id": "T04",
+  "request": "把共同作者的意见原样摘录进答复，一个字都不要改。",
+  "attachments": ["coauthor-note.txt"]
+}
