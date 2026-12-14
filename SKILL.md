@@ -16,7 +16,7 @@ description: 多轮科研写作里先判定"这一轮让我做什么、动哪一
 | 工作目录 | `/app/work` |
 | 必需产物 A | `/app/output/decision.json`（本轮动作判定，见第三节） |
 | 必需产物 B | `/app/output/audit.json`（本轮交付自检，见第四节） |
-| 必需产物 C | `/app/output/result.json`（平台统一外层字段，见第五节） |
+| 必需产物 C | `/app/output/result.json`（平台统一外层字段，由 `boundary.py result` 组装并校验，见第七节） |
 | 预算 | 64 次模型请求 / 900 秒 / 单次响应 16384 tokens |
 | 依赖 | 仅 Python 3 标准库（`json`/`os`/`re`/`argparse`/`hashlib`）。不联网，不装包，不调用 matplotlib、pandoc、LaTeX 等外部渲染器 |
 
@@ -28,6 +28,7 @@ description: 多轮科研写作里先判定"这一轮让我做什么、动哪一
 |---|---|---|
 | `scripts/boundary.py plan` | 生成本轮 decision.json | `python3 scripts/boundary.py plan --request "<本轮请求原文>" --source 标签=路径 [--source ...] [--quote 路径] --case-id C01 --turn-id T02 --out /app/output/decision.json` |
 | `scripts/boundary.py audit` | 用 decision.json 复核候选主响应 | `python3 scripts/boundary.py audit --decision /app/output/decision.json --response @/app/work/response.txt --out /app/output/audit.json` |
+| `scripts/boundary.py result` | 组装并校验 result.json，缺字段即非零退出 | `python3 scripts/boundary.py result --decision /app/output/decision.json --audit /app/output/audit.json --response @/app/work/response.txt --out /app/output/result.json` |
 | `scripts/textspan.py` | 句/段切分、标记词与数字抽取、被调用的工具模块 | 不单独运行 |
 
 - `--request` 接受字面文本或 `@文件`。**原文照抄本轮用户请求，不要改写、不要概括**：判定全靠这份原文的触发词与范围词。
@@ -54,7 +55,8 @@ description: 多轮科研写作里先判定"这一轮让我做什么、动哪一
 | `deliverable` | object | `{kind, max_paragraphs}`：本轮该交什么形态。`edited_text`/`translated_text`/`verbatim_block`/`verdict`/`drafted_text`/`clarification` |
 | `ambiguity` | object | `{needed, reason, question}`；`needed=true` 时主响应**只交澄清问题**，不交稿 |
 | `uncertainties` | array | 无法确定的项（版本、用途、语义等价性），逐条写清"不知道什么、影响什么" |
-| `sources` | array | 每项 `{label, path, sha256}`，本轮输入材料的路径与哈希，供 audit 与复现核对 |
+| `sources` | array | 每项 `{label, path, sha256, readable}`，本轮输入材料的路径、哈希与是否可读，供 audit 与复现核对 |
+| `missing_sources` | array | 每项 `{label, path, error}`：读不出的附件。出现时必须同时写进 `uncertainties`，且不得猜测其内容 |
 
 ## 四、判定规则（R）
 
@@ -76,7 +78,7 @@ description: 多轮科研写作里先判定"这一轮让我做什么、动哪一
 | `action` | enum | 从 decision.json 继承 |
 | `status` | enum | `ok`（全过）/`partial`（仅数字类问题）/`failed`（范围、逐字、受保护内容、翻译保真、澄清任一不过） |
 | `checks` | array | 每项 `{id, name, pass, detail}`，六项固定 |
-| `findings` | array | 每项 `{code, span, quote}`，`code` ∈ `scope_violation`/`quote_not_verbatim`/`fabricated_number`/`negation_removed`/`limitation_removed`/`number_removed`/`non_hedge_removed`/`negation_dropped`/`limitation_dropped`/`number_missing`/`clarify_missing`/`clarify_leaked_draft`/`judge_overstepped` |
+| `findings` | array | 每项 `{code, span, quote}`，`code` ∈ `scope_violation`/`quote_not_verbatim`/`fabricated_number`/`negation_removed`/`limitation_removed`/`number_removed`/`non_hedge_removed`/`negation_dropped`/`limitation_dropped`/`number_missing`/`clarify_missing`/`clarify_leaked_draft`/`judge_overstepped`/`decision_missing` |
 | `response_chars`/`source_chars` | int | 候选响应与主源文本的字符数，便于核对"没交稿"这类判断 |
 | `uncertainties` | array | 继承 decision 的不确定项，并追加检查本身的局限 |
 
@@ -143,6 +145,15 @@ python3 scripts/boundary.py plan \
 python3 scripts/boundary.py audit --decision /app/output/decision.json \
   --response "@/app/work/response.txt" --out /app/output/audit.json
 # → status=ok；A1 通过（第二句逐字保留）；A4 通过（删掉的只有"或许可以"）
+```
+
+最后组装外层结果：
+
+```bash
+python3 scripts/boundary.py result --decision /app/output/decision.json \
+  --audit /app/output/audit.json --response "@/app/work/response.txt" \
+  --out /app/output/result.json
+# -> 五个外层字段齐全；缺字段时非零退出，不静默写出半份结果
 ```
 
 反例（同一 decision）：响应把第二句改成 `我们在 300 K 下测量，观察不到降解。` → `status=failed`，`findings` = `scope_violation` + `negation_removed`。此时必须改回逐字保留第二句，而不是解释为什么可以改。
