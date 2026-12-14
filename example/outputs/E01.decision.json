@@ -19,6 +19,7 @@
     "kind": "edited_text",
     "max_paragraphs": 1
   },
+  "missing_sources": [],
   "object": "attachment:draft",
   "object_basis": "single editable attachment in this turn",
   "protected": [
@@ -51,9 +52,9 @@
       "text": "300"
     },
     {
-      "end": 38,
+      "end": 37,
       "kind": "quote",
-      "source": "coauthor-note.txt",
+      "source": "coauthor-note",
       "start": 0,
       "text": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。"
     }
@@ -79,11 +80,13 @@
     {
       "label": "draft",
       "path": "C:\\Users\\world peace\\WorkBuddy\\2026-11-25-22-46-26\\p2\\challenge-7817b701\\bundle\\example\\cases\\E01\\draft.txt",
+      "readable": true,
       "sha256": "4917dbd3086bc0b690394145f180eb36248deac3bc7554142062144c567fb1de"
     },
     {
       "label": "coauthor-note",
       "path": "C:\\Users\\world peace\\WorkBuddy\\2026-11-25-22-46-26\\p2\\challenge-7817b701\\bundle\\example\\cases\\E01\\coauthor-note.txt",
+      "readable": true,
       "sha256": "aac6081526f6cab2000f9385bc80b1798f75ce40aedb6e654a5cae6f18b3d8e3"
     }
   ],
