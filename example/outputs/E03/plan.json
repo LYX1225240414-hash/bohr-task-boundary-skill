@@ -1,0 +1,65 @@
+{
+  "action": "clarify",
+  "action_basis": "only a vague verb, no action named",
+  "case_id": "E03",
+  "counts": {
+    "rules": 7,
+    "scope_limiters": 0,
+    "triggers_total": 1
+  },
+  "decided": {
+    "action": "clarify",
+    "ambiguity_needed": true,
+    "ambiguity_question": "这一轮的具体动作请再明确一句：是清理正文、忠实翻译，还是只作判断？",
+    "deliverable_kind": "clarification",
+    "deliverable_max_paragraphs": 1,
+    "object": "source",
+    "object_basis": "request names the original text, its use is unclear",
+    "scope_end": 65,
+    "scope_start": 0,
+    "scope_unit": "one_paragraph",
+    "version_basis": "explicit original version",
+    "version_selected": "source"
+  },
+  "priority_order": [
+    "R1 judge",
+    "translate",
+    "R1b bounded clean + quote",
+    "excerpt",
+    "clean",
+    "draft",
+    "clarify"
+  ],
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R7",
+    "R8"
+  ],
+  "thresholds": {
+    "clarify_max_chars": 400,
+    "judge_max_chars": 1200,
+    "trigger_limit": 3
+  },
+  "trigger_key_for_action": "vague",
+  "triggers": {
+    "clean": [],
+    "draft": [],
+    "excerpt": [],
+    "judge": [],
+    "judge_raw": [],
+    "scope_limiters": [],
+    "translate": [],
+    "vague": [
+      {
+        "offset": 0,
+        "span": "继续处理",
+        "trigger": "继续处理"
+      }
+    ]
+  },
+  "turn_id": "T03"
+}
