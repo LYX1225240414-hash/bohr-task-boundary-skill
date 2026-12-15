@@ -1,0 +1,136 @@
+{
+  "anchors": [
+    {
+      "actual_chars": 3,
+      "end": 13,
+      "id": "V01",
+      "quote_chars": 3,
+      "source": "source",
+      "start": 10,
+      "verified": true
+    },
+    {
+      "actual_chars": 1,
+      "end": 31,
+      "id": "V02",
+      "quote_chars": 1,
+      "source": "source",
+      "start": 30,
+      "verified": true
+    },
+    {
+      "actual_chars": 4,
+      "end": 40,
+      "id": "V03",
+      "quote_chars": 4,
+      "source": "source",
+      "start": 36,
+      "verified": true
+    },
+    {
+      "actual_chars": 3,
+      "end": 13,
+      "id": "V04",
+      "quote_chars": 3,
+      "source": "source",
+      "start": 10,
+      "verified": true
+    },
+    {
+      "actual_chars": 1,
+      "end": 31,
+      "id": "V05",
+      "quote_chars": 1,
+      "source": "source",
+      "start": 30,
+      "verified": true
+    },
+    {
+      "actual_chars": 4,
+      "end": 40,
+      "id": "V06",
+      "quote_chars": 4,
+      "source": "source",
+      "start": 36,
+      "verified": true
+    },
+    {
+      "actual_chars": 0,
+      "end": 0,
+      "id": "V07",
+      "quote_chars": 52,
+      "source": "audit.json",
+      "start": 0,
+      "verified": true
+    }
+  ],
+  "case_id": "E02",
+  "count": 7,
+  "dangling": 0,
+  "rows": [
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 13,
+        "source": "source",
+        "start": 10
+      },
+      "quote": "12%"
+    },
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 31,
+        "source": "source",
+        "start": 30
+      },
+      "quote": "6"
+    },
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 40,
+        "source": "source",
+        "start": 36
+      },
+      "quote": "0.08"
+    },
+    {
+      "claim": "number traced to source (12%)",
+      "location": {
+        "end": 13,
+        "source": "source",
+        "start": 10
+      },
+      "quote": "12%"
+    },
+    {
+      "claim": "number traced to source (6)",
+      "location": {
+        "end": 31,
+        "source": "source",
+        "start": 30
+      },
+      "quote": "6"
+    },
+    {
+      "claim": "number traced to source (0.08)",
+      "location": {
+        "end": 40,
+        "source": "source",
+        "start": 36
+      },
+      "quote": "0.08"
+    },
+    {
+      "claim": "audit verdict ok",
+      "location": {
+        "end": 0,
+        "source": "audit.json",
+        "start": 0
+      },
+      "quote": "A1=pass; A2=pass; A3=pass; A4=pass; A5=pass; A6=pass"
+    }
+  ],
+  "turn_id": "T02"
+}
