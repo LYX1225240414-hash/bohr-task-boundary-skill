@@ -1,0 +1,87 @@
+{
+  "case_id": "E02",
+  "evidence": [
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 13,
+        "source": "source.txt",
+        "start": 10
+      },
+      "quote": "12%"
+    },
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 31,
+        "source": "source.txt",
+        "start": 30
+      },
+      "quote": "6"
+    },
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 40,
+        "source": "source.txt",
+        "start": 36
+      },
+      "quote": "0.08"
+    },
+    {
+      "claim": "number traced to source (12%)",
+      "location": {
+        "end": 13,
+        "source": "source.txt",
+        "start": 10
+      },
+      "quote": "12%"
+    },
+    {
+      "claim": "number traced to source (6)",
+      "location": {
+        "end": 31,
+        "source": "source.txt",
+        "start": 30
+      },
+      "quote": "6"
+    },
+    {
+      "claim": "number traced to source (0.08)",
+      "location": {
+        "end": 40,
+        "source": "source.txt",
+        "start": 36
+      },
+      "quote": "0.08"
+    },
+    {
+      "claim": "audit verdict ok",
+      "location": {
+        "end": 0,
+        "source": "audit.json",
+        "start": 0
+      },
+      "quote": "A1=pass; A2=pass; A3=pass; A4=pass; A5=pass; A6=pass"
+    }
+  ],
+  "result": {
+    "action": "translate",
+    "object": "attachment:source.txt",
+    "scope": {
+      "count": 1,
+      "end": 65,
+      "start": 0,
+      "text": "处理组的产率提高了 12%，但该差异未达到统计显著（n = 6，p = 0.08）。该结果不能支持普适性结论，仅适用于本实验条件。",
+      "unit": "one_paragraph"
+    },
+    "text": "The treated group showed a 12% higher yield, but the difference did not reach statistical significance (n = 6, p = 0.08). This result cannot support a general conclusion and applies only to the present experimental conditions.\n",
+    "version": "source.txt"
+  },
+  "status": "ok",
+  "uncertainties": [
+    "translation fidelity is checked on negation/limitation markers only; semantic equivalence is not machine-verified",
+    "translation fidelity is checked on negation/limitation markers only; semantic equivalence is not machine-verified",
+    "verbatim and fidelity checks are marker-based; they cannot prove semantic equivalence"
+  ]
+}
