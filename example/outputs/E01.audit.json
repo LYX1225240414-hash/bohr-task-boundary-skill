@@ -1,6 +1,6 @@
 {
   "action": "clean",
-  "case_id": "C01",
+  "case_id": "E01",
   "checks": [
     {
       "detail": "1 sentence(s) outside [0,20), 0 changed",
