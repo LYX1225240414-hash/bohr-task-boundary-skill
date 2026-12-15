@@ -1,0 +1,100 @@
+{
+  "action": "translate",
+  "case_id": "E02",
+  "counts": {
+    "in_source": 6,
+    "kinds": {
+      "limitation": 1,
+      "negation": 2,
+      "number": 3
+    },
+    "protected_total": 6,
+    "verbatim_in_response": 3
+  },
+  "rows": [
+    {
+      "chars": 38,
+      "end": 38,
+      "id": "B01",
+      "in_source": true,
+      "kept": false,
+      "kind": "negation",
+      "source": "source",
+      "start": 0,
+      "text": "处理组的产率提高了 12%，但该差异未达到统计显著（n = 6，p = 0.",
+      "verbatim_in_response": false
+    },
+    {
+      "chars": 23,
+      "end": 65,
+      "id": "B02",
+      "in_source": true,
+      "kept": false,
+      "kind": "negation",
+      "source": "source",
+      "start": 42,
+      "text": "该结果不能支持普适性结论，仅适用于本实验条件。",
+      "verbatim_in_response": false
+    },
+    {
+      "chars": 23,
+      "end": 65,
+      "id": "B03",
+      "in_source": true,
+      "kept": false,
+      "kind": "limitation",
+      "source": "source",
+      "start": 42,
+      "text": "该结果不能支持普适性结论，仅适用于本实验条件。",
+      "verbatim_in_response": false
+    },
+    {
+      "chars": 3,
+      "end": 13,
+      "id": "B04",
+      "in_source": true,
+      "kept": true,
+      "kind": "number",
+      "source": "source",
+      "start": 10,
+      "text": "12%",
+      "verbatim_in_response": true
+    },
+    {
+      "chars": 1,
+      "end": 31,
+      "id": "B05",
+      "in_source": true,
+      "kept": true,
+      "kind": "number",
+      "source": "source",
+      "start": 30,
+      "text": "6",
+      "verbatim_in_response": true
+    },
+    {
+      "chars": 4,
+      "end": 40,
+      "id": "B06",
+      "in_source": true,
+      "kept": true,
+      "kind": "number",
+      "source": "source",
+      "start": 36,
+      "text": "0.08",
+      "verbatim_in_response": true
+    }
+  ],
+  "scope": {
+    "chars": 65,
+    "count": 1,
+    "end": 65,
+    "source": "source",
+    "start": 0,
+    "text_chars": 65,
+    "text_in_source": true,
+    "unit": "one_paragraph",
+    "verbatim_in_response": false
+  },
+  "turn_id": "T02"
+}
