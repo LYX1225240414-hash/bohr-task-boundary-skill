@@ -124,7 +124,7 @@ description: 多轮科研写作里先判定"这一轮让我做什么、动哪一
 | `scripts/boundary.py` | `plan` / `audit` 两个子命令 | 必需 |
 | `scripts/textspan.py` | 切句、标记词、数字、diff 工具 | 必需 |
 | `example/cases/E01–E04/` | 四个自编样例（正常清理、忠实翻译、模糊澄清、原样摘录） | 参考 |
-| `example/outputs/` | 上述样例的真实 decision/audit 产物 | 参考 |
+| `example/outputs/` | 上述样例真实跑出的产物：每样例 3 件 `E0X.decision.json` / `E0X.audit.json` / `E0X.result.json`（共 12 件，`result.json` 五个外层字段齐全） | 参考 |
 
 ## 九、最小示例
 
