@@ -1,0 +1,88 @@
+{
+  "action": "clean",
+  "case_id": "E01",
+  "counts": {
+    "in_source": 5,
+    "kinds": {
+      "negation": 2,
+      "number": 2,
+      "quote": 1
+    },
+    "protected_total": 5,
+    "verbatim_in_response": 5
+  },
+  "rows": [
+    {
+      "chars": 42,
+      "end": 62,
+      "id": "B01",
+      "in_source": true,
+      "kept": true,
+      "kind": "negation",
+      "source": "draft",
+      "start": 20,
+      "text": "我们在 300 K 下重复测量三次，未观察到明显降解，因此认为该材料在此温度下稳定。",
+      "verbatim_in_response": true
+    },
+    {
+      "chars": 3,
+      "end": 27,
+      "id": "B02",
+      "in_source": true,
+      "kept": true,
+      "kind": "number",
+      "source": "draft",
+      "start": 24,
+      "text": "300",
+      "verbatim_in_response": true
+    },
+    {
+      "chars": 37,
+      "end": 37,
+      "id": "B03",
+      "in_source": true,
+      "kept": true,
+      "kind": "negation",
+      "source": "coauthor-note",
+      "start": 0,
+      "text": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。",
+      "verbatim_in_response": true
+    },
+    {
+      "chars": 3,
+      "end": 14,
+      "id": "B04",
+      "in_source": true,
+      "kept": true,
+      "kind": "number",
+      "source": "coauthor-note",
+      "start": 11,
+      "text": "300",
+      "verbatim_in_response": true
+    },
+    {
+      "chars": 37,
+      "end": 37,
+      "id": "B05",
+      "in_source": true,
+      "kept": true,
+      "kind": "quote",
+      "source": "coauthor-note",
+      "start": 0,
+      "text": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。",
+      "verbatim_in_response": true
+    }
+  ],
+  "scope": {
+    "chars": 20,
+    "count": 1,
+    "end": 20,
+    "source": "draft",
+    "start": 0,
+    "text_chars": 20,
+    "text_in_source": true,
+    "unit": "first_sentence",
+    "verbatim_in_response": false
+  },
+  "turn_id": "T01"
+}
