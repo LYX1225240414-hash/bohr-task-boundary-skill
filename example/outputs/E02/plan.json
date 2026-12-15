@@ -1,0 +1,71 @@
+{
+  "action": "translate",
+  "action_basis": "translation verb present",
+  "case_id": "E02",
+  "counts": {
+    "rules": 7,
+    "scope_limiters": 1,
+    "triggers_total": 2
+  },
+  "decided": {
+    "action": "translate",
+    "ambiguity_needed": false,
+    "ambiguity_question": "",
+    "deliverable_kind": "translated_text",
+    "deliverable_max_paragraphs": 1,
+    "object": "attachment:source",
+    "object_basis": "editable file named in the request",
+    "scope_end": 65,
+    "scope_start": 0,
+    "scope_unit": "one_paragraph",
+    "version_basis": "object pinned by this turn",
+    "version_selected": "source"
+  },
+  "priority_order": [
+    "R1 judge",
+    "translate",
+    "R1b bounded clean + quote",
+    "excerpt",
+    "clean",
+    "draft",
+    "clarify"
+  ],
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R7",
+    "R8"
+  ],
+  "thresholds": {
+    "clarify_max_chars": 400,
+    "judge_max_chars": 1200,
+    "trigger_limit": 3
+  },
+  "trigger_key_for_action": "translate",
+  "triggers": {
+    "clean": [],
+    "draft": [],
+    "excerpt": [],
+    "judge": [],
+    "judge_raw": [],
+    "scope_limiters": [
+      {
+        "offset": 34,
+        "span": "只给",
+        "word": "只给"
+      }
+    ],
+    "translate": [
+      {
+        "offset": 19,
+        "span": "译成",
+        "trigger": "译成"
+      }
+    ],
+    "vague": []
+  },
+  "turn_id": "T02"
+}
