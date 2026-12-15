@@ -66,7 +66,7 @@ def parse_sources(pairs):
                 out.append((label, handle.read()))
         except OSError as exc:
             out.append((label, ''))
-            missing.append({'label': label, 'path': os.path.abspath(path),
+            missing.append({'label': label, 'path': path,
                             'error': exc.__class__.__name__})
     return out, missing
 
@@ -372,7 +372,7 @@ def cmd_plan(args):
         'ambiguity': {'needed': needed, 'reason': reason,
                       'question': build_question(action, obj, version) if needed else ''},
         'uncertainties': [],
-        'sources': [{'label': label, 'path': os.path.abspath(path),
+        'sources': [{'label': label, 'path': path,
                      'sha256': _digest(path), 'readable': os.path.basename(path) not in _missing_paths}
                     for label, path in _pairs],
         'missing_sources': missing,
@@ -688,7 +688,7 @@ def cmd_result(args):
     missing = [key for key in REQUIRED_RESULT if key not in payload]
     missing += ['result.' + key for key in REQUIRED_RESULT_INNER
                 if key not in payload['result']]
-    if payload['status'] != 'ok' and payload['status'] != 'failed':
+    if payload['status'] not in ('ok', 'partial', 'failed'):
         missing.append('status must be ok|partial|failed')
     write_json(args.out, payload)
     if missing:
