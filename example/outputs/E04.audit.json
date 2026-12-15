@@ -1,6 +1,6 @@
 {
   "action": "excerpt",
-  "case_id": "C01",
+  "case_id": "E04",
   "checks": [
     {
       "detail": "whole object authorised",
