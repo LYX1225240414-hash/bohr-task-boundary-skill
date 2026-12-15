@@ -1,6 +1,6 @@
 {
   "action": "translate",
-  "case_id": "C02",
+  "case_id": "E02",
   "checks": [
     {
       "detail": "0 sentence(s) outside [0,65), 0 changed",
