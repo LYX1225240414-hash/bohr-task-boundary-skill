@@ -12,7 +12,7 @@
 
 ## 好作品
 
-**分工**：`SKILL.md` 是契约本体——运行时路径、每轮固定顺序、`decision.json` 与 `audit.json` 的逐字段含义、R1–R8 判定规则、六项检查、异常处置表、资源清单、最小示例。`scripts/boundary.py` 是唯一入口，两个子命令：`plan` 把本轮请求与附件转成动作/对象/版本/范围/受保护内容的显式记录，`audit` 用这份记录复核候选主响应。`scripts/textspan.py` 提供切句、标记词（退让/否定/限定）、数字抽取与字符 diff，纯标准库、无随机、无时间戳、无网络。
+**分工**：`SKILL.md` 是契约本体——运行时路径、每轮固定顺序、`decision.json` 与 `audit.json` 的逐字段含义、R1–R8 判定规则、六项检查、异常处置表、资源清单、最小示例。`scripts/boundary.py` 是唯一入口，三个子命令：`plan` 把本轮请求与附件转成动作/对象/版本/范围/受保护内容的显式记录，`audit` 用这份记录复核候选主响应，`result` 组装并校验 `result.json` 五个外层字段（缺字段非零退出）。`scripts/textspan.py` 提供切句、标记词（退让/否定/限定）、数字抽取与字符 diff，纯标准库、无随机、无时间戳、无网络。
 
 **主要步骤与判断规则**：
 1. **动作优先序**（R1）：明确"只判断/不要改"压过所有编辑动词；"不要改"若与"照录/引文/意见"同句，则它约束的是引文而非本轮，不算 judge。
@@ -29,10 +29,10 @@
 
 **做过的验证**（全部本地实跑，产物在 `example/`）：
 
-1. **四个自编样例**（E01 受限清理 + 引文照录、E02 忠实翻译、E03 "继续处理一下"的模糊轮、E04 纯原样摘录）：`plan` 分别判出 `clean`/`translate`/`clarify`/`excerpt`，对象分别落在 `attachment:draft`/`attachment:source.txt`/`source`/`attachment:coauthor-note.txt`，E03 的 `ambiguity.needed=true` 且问句只点名两个候选读法。四例的合规主响应 `audit` 全部 `status=ok`（`example/outputs/*.audit.json`）。
+1. **四个自编样例**（E01 受限清理 + 引文照录、E02 忠实翻译、E03 "继续处理一下"的模糊轮、E04 纯原样摘录）：`plan` 分别判出 `clean`/`translate`/`clarify`/`excerpt`，对象分别落在 `attachment:draft`/`attachment:source.txt`/`source`/`attachment:coauthor-note.txt`，E03 的 `ambiguity.needed=true` 且问句只点名两个候选读法。四例的合规主响应 `audit` 全部 `status=ok`，并各自由 `boundary.py result` 组装出 `result.json`（五个外层字段齐全、`status=ok`、`evidence` 逐条指回源文本区间），12 件真实产物随包放在 `example/outputs/*.decision.json` / `*.audit.json` / `*.result.json`，重跑可逐字节复现。
 2. **三个反例都被抓到**：把第二句的"未观察到"改写掉 → `scope_violation` + `negation_removed`；译文把"未达到统计显著"译成"reaching statistical significance" → `negation_dropped` + `limitation_dropped`；模糊轮直接交猜稿 → `clarify_missing`。三者均 `status=failed` 且退出码 4。
-3. **确定性**：同一输入连跑两次，`decision.json` 的 md5 逐字节一致；不读时钟、不遍历 set、不写时间戳。
-4. **耗时**：单轮 `plan` + `audit` 在本机 0.2 s 量级，远低于 900 秒预算；不含任何位图或外部渲染步骤，因此不存在"渲染器卡死导致零产物"的失效面。
+3. **确定性**：同一输入连跑两次，`decision.json`、`audit.json`、`result.json` 的 md5 逐字节一致；不读时钟、不遍历 set、不写时间戳。
+4. **耗时**：单轮 `plan` + `audit` + `result` 在本机 0.2 s 量级，远低于 900 秒预算；不含任何位图或外部渲染步骤，因此不存在"渲染器卡死导致零产物"的失效面。
 
 **仍会失败或有限制**（如实写明）：
 - **A5 是必要条件不是充分条件**：否定/限定/数字计数相等，并不证明译文语义等价；把"未达到显著"译成"not significant enough"能通过计数检查，语义仍需人读。`uncertainties` 每次都会记这一条。
