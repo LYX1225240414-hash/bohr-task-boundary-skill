@@ -1,6 +1,6 @@
 {
   "action": "clarify",
-  "case_id": "C03",
+  "case_id": "E03",
   "checks": [
     {
       "detail": "0 sentence(s) outside [0,65), 0 changed",
