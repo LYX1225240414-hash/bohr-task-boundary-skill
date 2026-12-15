@@ -1,0 +1,176 @@
+{
+  "audit_checks": [
+    {
+      "id": "A1",
+      "name": "scope",
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "name": "verbatim_quote",
+      "pass": true
+    },
+    {
+      "id": "A3",
+      "name": "no_fabricated_numbers",
+      "pass": true
+    },
+    {
+      "id": "A4",
+      "name": "protected_content",
+      "pass": true
+    },
+    {
+      "id": "A5",
+      "name": "translation_fidelity",
+      "pass": true
+    },
+    {
+      "id": "A6",
+      "name": "clarify_behaviour",
+      "pass": true
+    }
+  ],
+  "case_id": "E01",
+  "contract_fields": [],
+  "counts": {
+    "artifacts": 10,
+    "checks_pass": 6,
+    "checks_total": 6,
+    "evidence_dangling": 0,
+    "evidence_rows": 7,
+    "findings": 0,
+    "protected_in_source": 5,
+    "protected_kept_in_response": 5,
+    "protected_spans": 5,
+    "response_chars": 98,
+    "source_chars": 63
+  },
+  "deliverables": {
+    "audit": "audit.json",
+    "boundary": "boundary.json",
+    "decision": "decision.json",
+    "evidence": "evidence.json",
+    "manifest": "manifest.json",
+    "plan": "plan.json",
+    "protected": "protected.md",
+    "result": "result.json",
+    "run_log": "run-log.json",
+    "summary": "summary.md"
+  },
+  "evidence": [
+    {
+      "claim": "kept source wording verbatim (negation)",
+      "location": {
+        "end": 62,
+        "source": "draft",
+        "start": 20
+      },
+      "quote": "我们在 300 K 下重复测量三次，未观察到明显降解，因此认为该材料在此温度下稳定。"
+    },
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 27,
+        "source": "draft",
+        "start": 24
+      },
+      "quote": "300"
+    },
+    {
+      "claim": "kept source wording verbatim (negation)",
+      "location": {
+        "end": 37,
+        "source": "coauthor-note",
+        "start": 0
+      },
+      "quote": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。"
+    },
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 14,
+        "source": "coauthor-note",
+        "start": 11
+      },
+      "quote": "300"
+    },
+    {
+      "claim": "kept source wording verbatim (quote)",
+      "location": {
+        "end": 37,
+        "source": "coauthor-note",
+        "start": 0
+      },
+      "quote": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。"
+    },
+    {
+      "claim": "number traced to source (300)",
+      "location": {
+        "end": 27,
+        "source": "draft",
+        "start": 24
+      },
+      "quote": "300"
+    },
+    {
+      "claim": "audit verdict ok",
+      "location": {
+        "end": 0,
+        "source": "audit.json",
+        "start": 0
+      },
+      "quote": "A1=pass; A2=pass; A3=pass; A4=pass; A5=pass; A6=pass"
+    }
+  ],
+  "inputs": {
+    "quote_label": "coauthor-note",
+    "request_chars": 47,
+    "sources": [
+      {
+        "chars": 63,
+        "label": "draft",
+        "readable": true,
+        "sha256": "4917dbd3086bc0b690394145f180eb36248deac3bc7554142062144c567fb1de"
+      },
+      {
+        "chars": 38,
+        "label": "coauthor-note",
+        "readable": true,
+        "sha256": "aac6081526f6cab2000f9385bc80b1798f75ce40aedb6e654a5cae6f18b3d8e3"
+      }
+    ]
+  },
+  "outputs": {},
+  "reproducibility": {
+    "clock": false,
+    "deterministic": true,
+    "network": false,
+    "pipeline": [
+      "plan",
+      "audit",
+      "result",
+      "artifacts",
+      "manifest"
+    ],
+    "random": false,
+    "schema_version": "1.1"
+  },
+  "result": {
+    "action": "clean",
+    "object": "attachment:draft",
+    "scope": {
+      "count": 1,
+      "end": 20,
+      "start": 0,
+      "text": "该提升或许可以归因于表面活性位点的增加。",
+      "unit": "first_sentence"
+    },
+    "text": "该提升归因于表面活性位点的增加。我们在 300 K 下重复测量三次，未观察到明显降解，因此认为该材料在此温度下稳定。\n\n共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。\n",
+    "version": "draft"
+  },
+  "status": "ok",
+  "uncertainties": [
+    "verbatim and fidelity checks are marker-based; they cannot prove semantic equivalence"
+  ]
+}
