@@ -13,7 +13,7 @@
     "question": "这一轮的具体动作请再明确一句：是清理正文、忠实翻译，还是只作判断？",
     "reason": "only a vague verb: the action itself is unnamed"
   },
-  "case_id": "C03",
+  "case_id": "E03",
   "contract": {},
   "deliverable": {
     "kind": "clarification",
