@@ -1,0 +1,125 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1189,
+      "name": "audit.json",
+      "sha256": "e4c82ef86d985fcef5eb5606ff00cf6ed5f85ef73e8f8f2b1a987d4def962ac5"
+    },
+    {
+      "bytes": 2132,
+      "name": "boundary.json",
+      "sha256": "68c77e4e6066dc01160027bb09b85bd9a92e7cfb98cc0849fd309c0567363949"
+    },
+    {
+      "bytes": 2430,
+      "name": "decision.json",
+      "sha256": "7b5e492cb3ebb60d8ece72f18eb2418f503084c847104e2c2a3da2d5efc4c5a4"
+    },
+    {
+      "bytes": 2579,
+      "name": "evidence.json",
+      "sha256": "2ab59618a0501923b0938fc944e36b701d76894f61b113e702ce43360c7e5505"
+    },
+    {
+      "bytes": 1388,
+      "name": "plan.json",
+      "sha256": "43ae67e9062fafd689abd0623afaff2d250049c7876e47550f692803e750ba32"
+    },
+    {
+      "bytes": 847,
+      "name": "protected.md",
+      "sha256": "b29925b78fa4b4af16fec8e24f858f431f2c39db0a8e7987164ba3fae80533de"
+    },
+    {
+      "bytes": 4075,
+      "name": "result.json",
+      "sha256": "8d5ec3c63d5b4bb7b8d9e8ffb32a252864c879789566351aa980ae98ac476e82"
+    },
+    {
+      "bytes": 746,
+      "name": "summary.md",
+      "sha256": "81d6af0c67cd79453e23d6994a3a13c32243281dde41d1171e9e18a4cbc9e871"
+    }
+  ],
+  "case_id": "E02",
+  "clock": false,
+  "counts": {
+    "artifacts": 10,
+    "checks_pass": 6,
+    "checks_total": 6,
+    "evidence_dangling": 0,
+    "evidence_rows": 7,
+    "findings": 0,
+    "protected_in_source": 6,
+    "protected_kept_in_response": 3,
+    "protected_spans": 6,
+    "response_chars": 227,
+    "source_chars": 66
+  },
+  "exit_code": 0,
+  "inputs": [
+    {
+      "chars": 41,
+      "role": "request",
+      "sha256": "932b6118ee5051c829fb4c835892eed7297b151c002dd8202bfdd3907a9bafef"
+    },
+    {
+      "chars": 66,
+      "label": "source",
+      "role": "source",
+      "sha256": "885aa1768edcc8b4fefff33963d9251d9ca759b60764000c11e337ddd8018d5d"
+    },
+    {
+      "chars": 227,
+      "role": "response",
+      "sha256": "5196872b71719db663656d23bf120bc986b1eae3ccfddfd1107e0b5e236c4720"
+    }
+  ],
+  "network": false,
+  "python": "3.13",
+  "quote_label": null,
+  "random": false,
+  "schema_version": "1.1",
+  "status": "ok",
+  "steps": [
+    {
+      "name": "plan",
+      "output": "decision.json",
+      "rc": 0,
+      "step": 1
+    },
+    {
+      "name": "audit",
+      "output": "audit.json",
+      "rc": 0,
+      "step": 2
+    },
+    {
+      "name": "result",
+      "output": "result.json",
+      "rc": 0,
+      "step": 3
+    },
+    {
+      "name": "artifacts",
+      "outputs": [
+        "evidence.json",
+        "boundary.json",
+        "protected.md",
+        "plan.json",
+        "summary.md",
+        "result.json"
+      ],
+      "rc": 0,
+      "step": 4
+    },
+    {
+      "name": "manifest",
+      "output": "manifest.json",
+      "rc": 0,
+      "step": 5
+    }
+  ],
+  "tool": "run_case.py",
+  "turn_id": "T02"
+}
