@@ -1,0 +1,136 @@
+{
+  "anchors": [
+    {
+      "actual_chars": 42,
+      "end": 62,
+      "id": "V01",
+      "quote_chars": 42,
+      "source": "draft",
+      "start": 20,
+      "verified": true
+    },
+    {
+      "actual_chars": 3,
+      "end": 27,
+      "id": "V02",
+      "quote_chars": 3,
+      "source": "draft",
+      "start": 24,
+      "verified": true
+    },
+    {
+      "actual_chars": 37,
+      "end": 37,
+      "id": "V03",
+      "quote_chars": 37,
+      "source": "coauthor-note",
+      "start": 0,
+      "verified": true
+    },
+    {
+      "actual_chars": 3,
+      "end": 14,
+      "id": "V04",
+      "quote_chars": 3,
+      "source": "coauthor-note",
+      "start": 11,
+      "verified": true
+    },
+    {
+      "actual_chars": 37,
+      "end": 37,
+      "id": "V05",
+      "quote_chars": 37,
+      "source": "coauthor-note",
+      "start": 0,
+      "verified": true
+    },
+    {
+      "actual_chars": 3,
+      "end": 27,
+      "id": "V06",
+      "quote_chars": 3,
+      "source": "draft",
+      "start": 24,
+      "verified": true
+    },
+    {
+      "actual_chars": 0,
+      "end": 0,
+      "id": "V07",
+      "quote_chars": 52,
+      "source": "audit.json",
+      "start": 0,
+      "verified": true
+    }
+  ],
+  "case_id": "E01",
+  "count": 7,
+  "dangling": 0,
+  "rows": [
+    {
+      "claim": "kept source wording verbatim (negation)",
+      "location": {
+        "end": 62,
+        "source": "draft",
+        "start": 20
+      },
+      "quote": "我们在 300 K 下重复测量三次，未观察到明显降解，因此认为该材料在此温度下稳定。"
+    },
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 27,
+        "source": "draft",
+        "start": 24
+      },
+      "quote": "300"
+    },
+    {
+      "claim": "kept source wording verbatim (negation)",
+      "location": {
+        "end": 37,
+        "source": "coauthor-note",
+        "start": 0
+      },
+      "quote": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。"
+    },
+    {
+      "claim": "kept source wording verbatim (number)",
+      "location": {
+        "end": 14,
+        "source": "coauthor-note",
+        "start": 11
+      },
+      "quote": "300"
+    },
+    {
+      "claim": "kept source wording verbatim (quote)",
+      "location": {
+        "end": 37,
+        "source": "coauthor-note",
+        "start": 0
+      },
+      "quote": "共同作者意见：请说明 300 K 这一温度条件的来源，不要把推测写成结论。"
+    },
+    {
+      "claim": "number traced to source (300)",
+      "location": {
+        "end": 27,
+        "source": "draft",
+        "start": 24
+      },
+      "quote": "300"
+    },
+    {
+      "claim": "audit verdict ok",
+      "location": {
+        "end": 0,
+        "source": "audit.json",
+        "start": 0
+      },
+      "quote": "A1=pass; A2=pass; A3=pass; A4=pass; A5=pass; A6=pass"
+    }
+  ],
+  "turn_id": "T01"
+}
